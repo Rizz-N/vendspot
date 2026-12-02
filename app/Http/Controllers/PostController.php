@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Blog;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+
+class PostController extends Controller
+{
+     public function index(){
+        $totalBlogs = BLog::count();
+        return view('dashboard', compact('totalBlogs'));
+    }
+    
+    public function create(){
+        return view('create');
+    }
+    
+    public function action(){
+        return view('action');
+    }
+
+    public function store(Request $request){
+        $validated = $request->validate([
+            'title' => 'required|string|max:225',
+            'thumb' => 'required|string|max:225',
+            'category' => ['required',Rule::in([
+                'technology',
+                'sport',
+                'entertainment',
+                'comedy',
+            ]),
+        ],
+            'desc' => 'required|string',
+            'content' => 'required|string',
+        ]);
+        $validated['user_id'] = auth()->id();
+        Blog::create($validated);
+        return redirect('/dashboard/create')->with('success','successfully created article');
+    }
+
+    public function view(){
+        $blogs = Blog::latest()->paginate(10);
+        return view('action', compact('blogs'));
+    }
+
+    public function edit($id){
+        $blog = Blog::findOrFail($id);
+        return view('edit', compact('blog'));
+    }
+
+    public function update(Request $request, $id){
+        $blog = Blog::findOrFail($id);
+
+        $validated = $request->validate([
+            'title' => 'required|max:255',
+            'thumb' => 'nullable',
+            'category' => 'required',
+            'desc' => 'required',
+            'content' => 'required',
+        ]);
+        $validated['user_id'] = auth()->id();
+        $blog->update($validated);
+        return redirect('/dashboard/action')->with('success','successfully update article');
+    }
+    public function delete($id){
+        $blog = Blog::findOrFail($id);
+        $blog->delete();
+        return redirect('/dashboard/action')->with('success','successfully delete article');
+    }
+}
