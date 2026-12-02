@@ -119,7 +119,7 @@
                                     overflow-hidden border-4 border-white
                                     shadow-lg group-hover:border-red-200
                                     transition">
-                            <img src="{{ asset('images/Isat.webp') }}"
+                            <img src="{{ asset('images/Isat.jpg') }}"
                                  alt="Satria Ghani Prawira"
                                  class="w-full h-full object-cover">
                         </div>
