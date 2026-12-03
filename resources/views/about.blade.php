@@ -137,27 +137,27 @@
                         </p>
                     </div>
 
-                    <!-- TEAM 2 -->
+                    <!-- TEAM 4 -->
                     <div class="text-center group">
                         <div class="w-40 h-40 mx-auto mb-5 rounded-full
                                     overflow-hidden border-4 border-white
                                     shadow-lg group-hover:border-red-200
                                     transition">
-                            <img src="{{ asset('images/Aris.jpg') }}"
-                                 alt="Muhammad Alfarizi Ishaq"
+                            <img src="{{ asset('images/Martinus.jpg') }}"
+                                 alt="Martinus Rahmat Pangihutan Parhusip"
                                  class="w-full h-full object-cover">
                         </div>
 
                         <h3 class="text-lg font-bold text-gray-900">
-                            Muhammad Alfarizi Ishaq
+                            Martinus Rahmat Pangihutan Parhusip
                         </h3>
 
                         <p class="text-red-600 text-sm font-semibold my-2">
-                            Founder
+                            UI/UX Designer
                         </p>
 
                         <p class="text-gray-500 text-sm leading-relaxed">
-                            Empty your cup, in order to fill it again.
+                            Memastikan setiap artikel nyaman dibaca oleh mata Anda.
                         </p>
                     </div>
 
@@ -185,27 +185,27 @@
                         </p>
                     </div>
 
-                    <!-- TEAM 4 -->
+                    <!-- TEAM 2 -->
                     <div class="text-center group">
                         <div class="w-40 h-40 mx-auto mb-5 rounded-full
                                     overflow-hidden border-4 border-white
                                     shadow-lg group-hover:border-red-200
                                     transition">
-                            <img src="{{ asset('images/Martinus.jpg') }}"
-                                 alt="Martinus Rahmat Pangihutan Parhusip"
+                            <img src="{{ asset('images/Aris.jpg') }}"
+                                 alt="Muhammad Alfarizi Ishaq"
                                  class="w-full h-full object-cover">
                         </div>
 
                         <h3 class="text-lg font-bold text-gray-900">
-                            Martinus Rahmat Pangihutan Parhusip
+                            Muhammad Alfarizi Ishaq
                         </h3>
 
                         <p class="text-red-600 text-sm font-semibold my-2">
-                            UI/UX Designer
+                            Founder
                         </p>
 
                         <p class="text-gray-500 text-sm leading-relaxed">
-                            Memastikan setiap artikel nyaman dibaca oleh mata Anda.
+                            Empty your cup, in order to fill it again.
                         </p>
                     </div>
 

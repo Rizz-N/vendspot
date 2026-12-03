@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('thumb')->nullable();
             $table->enum('category',['technology','sport','entertainment','comedy']);
-            $table->string('desc');
-            $table->string('content');
+            $table->text('desc');
+            $table->longText('content');
             $table->timestamps();
         });
     }

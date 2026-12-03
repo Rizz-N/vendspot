@@ -33,7 +33,7 @@ class PostController extends Controller
                 'comedy',
             ]),
         ],
-            'desc' => 'required|string',
+            'desc' => 'required|string|max:65535',
             'content' => 'required|string',
         ]);
         $validated['user_id'] = auth()->id();

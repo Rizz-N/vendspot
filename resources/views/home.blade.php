@@ -19,7 +19,7 @@
                 <span class="inline-block py-2 px-4 rounded-full
                                 bg-white/20 text-white text-sm
                                 font-semibold mb-5 border border-white/30">
-                    SELAMAT DATANG DI ARTIKEL
+                    SELAMAT DATANG DI VENDSPOT
                 </span>
 
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl
@@ -92,7 +92,7 @@
                         </p>
                     </div>
 
-                    <a href="#artikel"
+                    <a href="/blogs"
                        class="text-red-600 font-semibold
                               hover:text-red-800 transition">
                         Lihat Semua Artikel →
@@ -190,7 +190,7 @@
             <div class="max-w-7xl mx-auto px-4 text-center">
 
                 <h2 class="text-xl font-bold mb-2">
-                    Artikel
+                    VendSpot
                 </h2>
 
                 <p class="text-red-100 text-sm">
@@ -199,7 +199,7 @@
 
                 <div class="border-t border-red-400 mt-6 pt-5">
                     <p class="text-red-100 text-sm">
-                        © {{ date('Y') }} Artikel. All Rights Reserved.
+                        © {{ date('Y') }} VendSpot. All Rights Reserved.
                     </p>
                 </div>
 
