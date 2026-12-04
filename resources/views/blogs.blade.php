@@ -54,6 +54,7 @@
                         :category="$blog->category"
                         :desc="$blog->desc"
                         :slug="$blog->slug"
+                        detailRoute="blog.detail"
                     />
                 @endforeach
 

@@ -88,7 +88,7 @@
                     </p>
                 </div>
 
-                <a href=""
+                <a href="/dashboard/views"
                    class="mt-8 bg-white text-red-600
                           text-center font-semibold
                           py-3 rounded-lg hover:bg-red-100

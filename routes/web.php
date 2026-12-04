@@ -17,6 +17,8 @@ Route::post('/logout', [AuthController::class, 'logout']);
 
 // route administrator
 Route::get('/dashboard', [PostController::class, 'index'])->middleware('auth');
+Route::get('/dashboard/views', [ViewController::class, 'Viewsblogs'])->middleware('auth');
+Route::get('/dashboard/detail/{id}', [ViewController::class, 'ViewBlogDetail'])->name('adminblog.detail')->middleware('auth');
 Route::get('/dashboard/create', [PostController::class, 'create'])->middleware('auth');
 Route::post('/create', [PostController::class, 'store'])->middleware('auth');
 Route::get('/dashboard/action', [PostController::class, 'view'])->middleware('auth');

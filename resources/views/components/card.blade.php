@@ -5,6 +5,7 @@
     'thumb',
     'category',
     'desc',
+    'detailRoute' => 'blog.detail',
     'createdAt' => null,
 ])
 
@@ -49,7 +50,7 @@
             {{ $desc }}
         </p>
 
-        <a href="{{ route('blog.detail', $id) }}"
+        <a href="{{ route($detailRoute, $id) }}"
            class="inline-flex items-center gap-1
                   text-red-600 font-semibold
                   text-sm hover:gap-2 transition-all">

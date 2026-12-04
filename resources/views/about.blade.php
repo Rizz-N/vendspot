@@ -12,11 +12,11 @@
                 </span>
 
                 <h1 class="text-4xl sm:text-5xl font-extrabold mb-6">
-                    Mengenal <span class="text-red-200">ARTIKEL</span>
+                    Mengenal <span class="text-red-200">VendSpot</span>
                 </h1>
 
                 <p class="text-red-50 text-lg leading-relaxed">
-                    Kami adalah platform yang didedikasikan untuk menyajikan
+                    Kami adalah platform bloger yang didedikasikan untuk menyajikan
                     tulisan berkualitas, mendalam, dan inspiratif.
                     Misi kami adalah menyebarkan pengetahuan dan ide-ide baru
                     yang dapat membantu Anda tumbuh dan berkembang.
