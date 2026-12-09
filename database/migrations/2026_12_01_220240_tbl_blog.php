@@ -14,7 +14,7 @@ return new class extends Migration
             Schema::create('tbl_blog', function (Blueprint $table){
             $table->id();
             $table->string('title');
-            $table->string('thumb')->nullable();
+            $table->text('thumb')->nullable();
             $table->enum('category',['technology','sport','entertainment','comedy']);
             $table->text('desc');
             $table->longText('content');

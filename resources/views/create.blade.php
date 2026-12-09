@@ -21,7 +21,7 @@
         <!-- Form Card -->
         <div class="bg-white rounded-xl shadow-md p-8">
 
-            <form action="/create" method="POST" class="flex flex-col gap-6">
+            <form action="/create" method="POST" enctype="multipart/form-data" class="flex flex-col gap-6">
 
                 @csrf
 
@@ -32,14 +32,26 @@
                     </label>
 
                     <input
-                        type="text"
+                        type="file"
                         name="thumb"
-                        placeholder="Masukkan url gambar"
+                        accept="image/jpeg,image/png,image/webp,image/jpg"
                         class="w-full border border-gray-300 rounded-lg
-                        px-4 py-3 outline-none text-gray-700
-                        focus:ring-2 focus:ring-red-500
-                        focus:border-red-500 transition"
+                            px-4 py-3 text-gray-700
+                            focus:ring-2 focus:ring-red-500
+                            focus:border-red-500 transition"
                         required
+                    >
+
+                    @error('thumb')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                <!-- priview image -->
+                <div class="mt-4">
+                    <img
+                        id="image-preview"
+                        class="hidden w-full max-w-md h-64 object-cover rounded-lg border"
+                        alt="Preview gambar"
                     >
                 </div>
 
@@ -133,3 +145,19 @@
         </div>
     </div>
 </x-layout-admin>
+<script>
+    const input = document.querySelector('input[name="thumb"]');
+    const preview = document.getElementById('image-preview');
+
+    input.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove('hidden');
+        } else {
+            preview.classList.add('hidden');
+            preview.removeAttribute('src');
+        }
+    });
+</script>

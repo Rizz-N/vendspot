@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Cloudinary\Cloudinary;
 
 
 class PostController extends Controller
@@ -25,7 +26,7 @@ class PostController extends Controller
     public function store(Request $request){
         $validated = $request->validate([
             'title' => 'required|string|max:225',
-            'thumb' => 'required|string|max:225',
+            'thumb' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
             'category' => ['required',Rule::in([
                 'technology',
                 'sport',
@@ -36,6 +37,15 @@ class PostController extends Controller
             'desc' => 'required|string|max:65535',
             'content' => 'required|string',
         ]);
+        
+        $cloudinary = new Cloudinary();
+        $result = $cloudinary->uploadApi()->upload(
+            $request->file('thumb')->getRealPath(),
+            [
+                'folder'=>'vendspot'
+            ]
+        );
+        $validated['thumb'] = $result['secure_url'];
         $validated['user_id'] = auth()->id();
         Blog::create($validated);
         return redirect('/dashboard/create')->with('success','successfully created article');
