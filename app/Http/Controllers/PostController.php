@@ -27,7 +27,6 @@ class PostController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:225',
             'thumb' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'public_id' => 'required|string',
             'category' => ['required',Rule::in([
                 'technology',
                 'sport',
@@ -68,13 +67,40 @@ class PostController extends Controller
 
         $validated = $request->validate([
             'title' => 'required|max:255',
-            'thumb' => 'nullable',
+            'thumb' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            
             'category' => 'required',
             'desc' => 'required',
             'content' => 'required',
         ]);
-        $validated['user_id'] = auth()->id();
-        $blog->update($validated);
+
+        if($request->hasFile('thumb')){
+            $cloudinary = new Cloudinary();
+
+            $oldPublicId = $blog->public_id;
+
+            $result = $cloudinary->uploadApi()->upload(
+                $request->file('thumb')->getRealPath(),
+                [
+                    'folder' => 'vendspot',
+                ]
+            );
+            $validated['thumb'] = $result['secure_url'];
+            $validated['public_id'] = $result['public_id'];
+            $validated['user_id'] = auth()->id();
+            $blog->update($validated);
+
+            if($oldPublicId){
+                $cloudinary->uploadApi()->destroy(
+                    $oldPublicId,
+                    [
+                        'invalidate' => true,
+                    ]
+                );
+            }
+        }else{
+            $blog -> update($validated);
+        }
         return redirect('/dashboard/action')->with('success','successfully update article');
     }
     public function delete($id){

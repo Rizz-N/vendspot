@@ -1,4 +1,3 @@
-```blade
 <x-layout-admin>
     <div class="w-full">
 
@@ -15,7 +14,7 @@
         <div class="bg-white rounded-xl shadow-md p-6">
 
             <form action="{{ route('dashboard.update', $blog->id) }}"
-                  method="POST">
+                  method="POST" enctype="multipart/form-data">
 
                 @csrf
                 @method('PUT')
@@ -42,10 +41,31 @@
                         Thumbnail URL
                     </label>
 
-                    <input type="text"
-                           name="thumb"
-                           value="{{ old('thumb', $blog->thumb) }}"
-                           class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <input
+                        type="file"
+                        name="thumb"
+                        id="thumb"
+                        accept="image/jpeg,image/png,image/webp,image/jpg"
+                        class="w-full border border-gray-300 rounded-lg
+                            px-4 py-3 text-gray-700
+                            focus:ring-2 focus:ring-red-500
+                            focus:border-red-500 transition"
+                        
+                    >
+
+                    @error('thumb')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- priview image -->
+                <div class="mt-4">
+                    <img
+                        src="{{ $blog->thumb }}"
+                        id="image-preview"
+                        class="w-full max-w-md h-64 object-cover rounded-lg border"
+                        alt="{{ $blog->title }}"
+                    >
                 </div>
 
                 <!-- Kategori -->
@@ -141,4 +161,15 @@
         </div>
     </div>
 </x-layout-admin>
-```
+<script>
+    const input = document.getElementById('thumb');
+    const preview = document.getElementById('image-preview');
+
+    input.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+        }
+    });
+</script>
