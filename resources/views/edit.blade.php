@@ -114,10 +114,8 @@
                         Konten Artikel
                     </label>
 
-                    <textarea name="content"
-                              rows="8"
-                              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500">{{ old('content', $blog->content) }}</textarea>
-
+                    <input id="content" type="hidden" name="content" value="{{ old('content', $blog->content) }}" >
+                    <trix-editor input="content"></trix-editor> 
                     @error('content')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror

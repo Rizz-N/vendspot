@@ -110,16 +110,8 @@
                         Konten
                     </label>
 
-                    <textarea
-                        name="content"
-                        rows="8"
-                        placeholder="Tuliskan konten post Anda..."
-                        class="w-full border border-gray-300 rounded-lg
-                        px-4 py-3 outline-none text-gray-700
-                        resize-y focus:ring-2 focus:ring-red-500
-                        focus:border-red-500 transition"
-                        required
-                    ></textarea>
+                    <input id="content" type="hidden" name="content">
+                    <trix-editor input="content"></trix-editor> 
                 </div>
 
                 <!-- Buttons -->

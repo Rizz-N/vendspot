@@ -16,7 +16,22 @@
         <!-- Article -->
         <article class="bg-white rounded-2xl
                         shadow-sm border border-gray-100
-                        overflow-hidden">
+                        overflow-hidden
+                        prose prose-lg max-w-none
+                        prose-headings:font-bold
+                        prose-headings:text-gray-900
+                        prose-h1:text-3xl
+                        prose-h2:text-2xl
+                        prose-h3:text-xl
+                        prose-p:text-gray-700
+                        prose-strong:text-gray-900
+                        prose-a:text-red-500
+                        prose-li:text-gray-700
+                        prose-ul:list-disc
+                        prose-ol:list-decimal
+                        prose-blockquote:border-red-500
+                        prose-blockquote:text-gray-600
+                        ">
 
             <!-- Thumbnail -->
             <div class="w-full h-64 md:h-96 overflow-hidden">
@@ -62,13 +77,13 @@
                 </p>
 
                 <!-- Divider -->
-                <div class="border-t border-gray-100 mb-8"></div>
+                <div class="border-t border-gray-100 mb-2"></div>
 
                 <!-- Article Body -->
                 <div class="text-gray-700 leading-8
                             text-base whitespace-pre-line
                             wrap-break">
-                    {{ $blog->content }}
+                    {!! $blog->content !!}
                 </div>
 
             </div>
