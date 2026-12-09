@@ -67,3 +67,9 @@ trix-editor blockquote {
     padding-left: 1rem;
     color: #6b7280;
 }
+
+trix-editor a {
+    color: #ef4444;
+    text-decoration: underline;
+    cursor: pointer;
+}

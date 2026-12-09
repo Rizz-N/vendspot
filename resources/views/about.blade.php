@@ -225,7 +225,7 @@
                     Anda bersama kami.
                 </p>
 
-                <a href="{{ url('/') }}#artikel"
+                <a href="{{ url('/blogs') }}"
                    class="inline-block bg-red-600 hover:bg-red-700
                           text-white px-7 py-3 rounded-lg font-bold
                           transition">

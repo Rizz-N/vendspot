@@ -58,12 +58,12 @@
                                 Kategori
                             </th>
 
-                            <th class="px-6 py-4 text-sm font-semibold">
-                                Deskripsi
+                            <th class="px-6 py-4 text-sm font-semibold whitespace-nowrap">
+                                Tanggal Upload
                             </th>
 
                             <th class="px-6 py-4 text-sm font-semibold">
-                                Tanggal
+                                Tanggal Edit
                             </th>
 
                             <th class="px-6 py-4 text-sm font-semibold text-center">
@@ -94,12 +94,12 @@
                                     </span>
                                 </td>
 
-                                <td class="px-6 py-4 text-gray-600">
-                                    {{ Str::limit($blog->desc, 50) }}
+                                <td class="px-6 py-4 text-gray-600 whitespace-nowrap">
+                                    {{ $blog->created_at->format('d M Y')  }}
                                 </td>
 
                                 <td class="px-6 py-4 text-gray-600 whitespace-nowrap">
-                                    {{ $blog->created_at->format('d M Y') }}
+                                    {{ $blog->updated_at->format('d M Y') }}
                                 </td>
 
                                 <td class="px-6 py-4">
