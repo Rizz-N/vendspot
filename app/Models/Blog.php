@@ -11,6 +11,7 @@ class Blog extends Model
     protected $fillable = [
         'title',
         'thumb',
+        'public_id',
         'category',
         'desc',
         'content',

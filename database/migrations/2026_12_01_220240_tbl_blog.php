@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('thumb')->nullable();
+            $table->text('public_id')->nullable();
             $table->enum('category',['technology','sport','entertainment','comedy']);
             $table->text('desc');
             $table->longText('content');

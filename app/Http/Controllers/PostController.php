@@ -27,6 +27,7 @@ class PostController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:225',
             'thumb' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'public_id' => 'required|string',
             'category' => ['required',Rule::in([
                 'technology',
                 'sport',
@@ -46,6 +47,7 @@ class PostController extends Controller
             ]
         );
         $validated['thumb'] = $result['secure_url'];
+        $validated['public_id'] = $result['public_id'];
         $validated['user_id'] = auth()->id();
         Blog::create($validated);
         return redirect('/dashboard/create')->with('success','successfully created article');
@@ -77,6 +79,17 @@ class PostController extends Controller
     }
     public function delete($id){
         $blog = Blog::findOrFail($id);
+
+        $cloudinary = new Cloudinary();
+
+        if ($blog->public_id) {
+        $cloudinary->uploadApi()->destroy(
+            $blog->public_id,
+            [
+                'invalidate' => true,
+            ]
+        );
+    }
         $blog->delete();
         return redirect('/dashboard/action')->with('success','successfully delete article');
     }
