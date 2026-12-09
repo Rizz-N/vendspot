@@ -183,29 +183,5 @@
 
         </div>
 
-
-        <!-- FOOTER -->
-        <footer class="bg-red-600 text-white py-8">
-
-            <div class="max-w-7xl mx-auto px-4 text-center">
-
-                <h2 class="text-xl font-bold mb-2">
-                    VendSpot
-                </h2>
-
-                <p class="text-red-100 text-sm">
-                    Berbagi informasi, pengetahuan, dan inspirasi.
-                </p>
-
-                <div class="border-t border-red-400 mt-6 pt-5">
-                    <p class="text-red-100 text-sm">
-                        © {{ date('Y') }} VendSpot. All Rights Reserved.
-                    </p>
-                </div>
-
-            </div>
-
-        </footer>
-
     </div>
 </x-layout>
