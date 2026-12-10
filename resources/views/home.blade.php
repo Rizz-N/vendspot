@@ -39,7 +39,7 @@
 
                 <div class="flex flex-wrap justify-center gap-4">
 
-                    <a href="#artikel"
+                    <a href="/blogs"
                         class="bg-white text-red-600 px-7 py-3
                                 rounded-lg font-bold hover:bg-red-50
                                 transition shadow-lg">
